@@ -1,0 +1,67 @@
+/* ============================================
+   CLAUDE PRO - Minimized State Styles
+   ============================================ */
+
+/* ── Minimized container (header-only bar) ── */
+.app-container--minimized {
+  max-width: 340px;
+  min-height: auto;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.app-container--minimized .header {
+  height: 44px;
+  padding: 8px 12px;
+  border-bottom: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0d1220, #121a2e);
+}
+
+.app-container--minimized .header__brand {
+  gap: 8px;
+}
+
+.app-container--minimized .header__logo-text {
+  font-size: 0.9375rem;
+  letter-spacing: 1px;
+}
+
+.app-container--minimized .header__logo-icon {
+  width: 26px;
+  height: 26px;
+  gap: 2px;
+}
+
+.app-container--minimized .header__logo-icon .bar {
+  width: 4px;
+}
+
+.app-container--minimized .header__logo-icon .bar--sm { height: 8px; }
+.app-container--minimized .header__logo-icon .bar--md { height: 12px; }
+.app-container--minimized .header__logo-icon .bar--lg { height: 16px; }
+.app-container--minimized .header__logo-icon .bar--xl { height: 20px; }
+
+.app-container--minimized .header__actions {
+  gap: 6px;
+}
+
+.app-container--minimized .header__btn {
+  width: 30px;
+  height: 30px;
+  font-size: 0.8125rem;
+  border-radius: 8px;
+}
+
+.app-container--minimized .header__drag-handle {
+  gap: 3px;
+}
+
+.app-container--minimized .header__drag-handle span {
+  gap: 3px;
+}
+
+.app-container--minimized .header__drag-handle span i {
+  width: 3px;
+  height: 3px;
+}

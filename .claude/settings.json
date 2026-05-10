@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-NetTCPConnection -LocalPort 7860 -ErrorAction SilentlyContinue | Select-Object OwningProcess -Unique | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }; Start-Sleep -Milliseconds 500; \\(Get-NetTCPConnection -LocalPort 7860 -ErrorAction SilentlyContinue | Measure-Object\\).Count)",
+      "Bash(python main.py)",
+      "Bash(findstr 7861)",
+      "Bash(findstr LISTENING)",
+      "Read(//c/Users/Drakx/AppData/Local/Programs/Python/Python312/Lib/site-packages/pyquotex/**)",
+      "Bash(.venv/Scripts/python.exe main.py)",
+      "Bash(set PYTHONIOENCODING=utf-8)",
+      "Bash(.venv/Scripts/python.exe debug_buy.py)",
+      "Bash(\"./.venv/Scripts/python.exe\" train_ml.py --min-candles 20)",
+      "Bash(PYTHONIOENCODING=utf-8 PYTHONUTF8=1 \"./.venv/Scripts/python.exe\" main.py)"
+    ]
+  }
+}

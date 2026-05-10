@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeto Status Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <meta name="description" content="Visualização em tempo real do status do projeto, incluindo git, processos e contagem de arquivos." />
+</head>
+<body>
+  <main class="container">
+    <h1>📊 Status do Projeto</h1>
+    <section id="info" class="card">
+      <p><strong>Última atualização:</strong> <span id="timestamp">-</span></p>
+      <p><strong>Branch Git:</strong> <span id="branch">-</span></p>
+      <p><strong>Status Git:</strong> <pre id="gitstatus" class="prewrap">-</pre></p>
+      <p><strong>Processos Python ativos:</strong> <span id="pyproc">-</span></p>
+      <p><strong>Arquivos no diretório:</strong> <span id="filecount">-</span></p>
+    </section>
+  </main>
+  <script>
+    async function fetchStatus() {
+      try {
+        const resp = await fetch('/status');
+        if (!resp.ok) throw new Error('Network response was not ok');
+        const data = await resp.json();
+        document.getElementById('timestamp').textContent = new Date(data.timestamp).toLocaleString();
+        document.getElementById('branch').textContent = data.git.branch;
+        document.getElementById('gitstatus').textContent = data.git.status || '(clean)';
+        document.getElementById('pyproc').textContent = data.processes.python_processes;
+        document.getElementById('filecount').textContent = data.files;
+      } catch (e) {
+        console.error('Failed to fetch status:', e);
+      }
+    }
+    // Atualiza a cada 3 segundos
+    setInterval(fetchStatus, 3000);
+    fetchStatus();
+  </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+/* Modern dark theme dashboard */
+:root {
+  --bg-color: #1e1e2f;
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --text-color: #e0e0ff;
+  --accent: #7f5af0;
+  --font-family: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+}
+
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  max-width: 600px;
+  width: 90%;
+  padding: 2rem;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  color: var(--accent);
+}
+
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.card p {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.prewrap {
+  white-space: pre-wrap;
+  background: rgba(0,0,0,0.2);
+  padding: 0.5rem;
+  border-radius: 6px;
+  font-family: monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-color: #f5f5ff;
+    --card-bg: rgba(0,0,0,0.05);
+    --text-color: #2a2a40;
+    --accent: #5a3fd8;
+  }
+}

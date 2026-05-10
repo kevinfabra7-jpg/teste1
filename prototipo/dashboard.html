@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Claude PRO - Configure o ativo, tempo e valor de entrada para iniciar a análise de gráficos binários.">
+  <title>Claude PRO - Painel de Configuração</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-container" id="app">
+
+    <!-- ═══════════════════════════════════
+         HEADER / TITLE BAR
+    ═══════════════════════════════════ -->
+    <header class="header" id="header">
+      <div class="header__brand">
+        <div class="header__drag-handle" aria-hidden="true">
+          <span><i></i><i></i><i></i></span>
+          <span><i></i><i></i><i></i></span>
+          <span><i></i><i></i><i></i></span>
+        </div>
+        <div class="header__logo-icon" aria-hidden="true">
+          <div class="bar bar--sm"></div>
+          <div class="bar bar--lg"></div>
+          <div class="bar bar--xl"></div>
+          <div class="bar bar--md"></div>
+        </div>
+        <span class="header__logo-text">
+          CLAUDE<span class="highlight">PRO</span>
+        </span>
+      </div>
+      <nav class="header__actions" aria-label="Controles da janela">
+        <button class="header__btn header__btn--settings" id="btn-settings" aria-label="Configurações">⚙</button>
+        <button class="header__btn header__btn--minimize" id="btn-minimize" aria-label="Minimizar">−</button>
+      </nav>
+    </header>
+
+    <!-- ═══════════════════════════════════
+         DASHBOARD / CONFIG
+    ═══════════════════════════════════ -->
+    <main class="dashboard" id="page-dashboard">
+      <div class="dashboard__content stagger-children">
+
+        <!-- Card: Modo Automático -->
+        <article class="card animate-fade-in" id="card-auto-mode">
+          <div class="setting-card">
+            <div class="setting-card__left">
+              <span class="setting-card__icon" aria-hidden="true">⚡</span>
+              <div class="setting-card__info">
+                <h2 class="setting-card__title">Modo Automático</h2>
+                <p class="setting-card__desc">Executa entradas automaticamente ao sinal.</p>
+              </div>
+            </div>
+            <label class="toggle" id="toggle-auto-mode">
+              <input type="checkbox" class="toggle__input" checked aria-label="Ativar modo automático">
+              <span class="toggle__slider"></span>
+            </label>
+          </div>
+        </article>
+
+        <!-- Card: IA Calibrada -->
+        <article class="card animate-fade-in" id="card-ia-calibrated">
+          <div class="setting-card">
+            <div class="setting-card__left">
+              <div class="setting-card__icon--check" aria-hidden="true">✓</div>
+              <div class="setting-card__info">
+                <h2 class="setting-card__title">IA Calibrada</h2>
+                <p class="setting-card__desc">Configure o ativo e o tempo para iniciar.</p>
+              </div>
+            </div>
+            <label class="toggle" id="toggle-ia-calibrated">
+              <input type="checkbox" class="toggle__input" checked aria-label="Ativar IA calibrada">
+              <span class="toggle__slider"></span>
+            </label>
+          </div>
+        </article>
+
+        <!-- Card: Última Vela -->
+        <article class="card animate-fade-in" id="card-last-candle">
+          <div class="candle-section">
+            <div class="candle-section__header">
+              <span class="candle-section__label">Última Vela</span>
+              <div class="multiplier" id="multiplier-selector">
+                <span>4</span>
+                <span>x</span>
+                <span class="multiplier__arrow">▾</span>
+              </div>
+            </div>
+
+            <p class="candle-section__price" id="last-candle-price">1.16864</p>
+            <p class="candle-section__pair">EUR/USD</p>
+            <p class="candle-section__meta">M1 · ÚLTIMAS 5/5 VELAS</p>
+
+            <!-- Candle Color Bars -->
+            <div class="candle-bars" id="candle-color-bars" aria-label="Cores das velas">
+              <div class="candle-bar candle-bar--green"></div>
+              <div class="candle-bar candle-bar--red"></div>
+              <div class="candle-bar candle-bar--red"></div>
+              <div class="candle-bar candle-bar--red"></div>
+            </div>
+
+            <!-- Price Values Row -->
+            <div class="price-row" id="candle-prices">
+              <span class="price-row__item price-row__item--green">4.48341</span>
+              <span class="price-row__item price-row__item--red">4.48836</span>
+              <span class="price-row__item price-row__item--red">4.47881</span>
+              <span class="price-row__item price-row__item--red">4.47798</span>
+              <span class="price-row__item price-row__item--red">1.16864</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Input: Valor de Entrada -->
+        <div class="input-field animate-fade-in" id="entry-value-field">
+          <label class="input-field__label" for="entry-value">Valor de Entrada</label>
+          <div class="input-field__value">
+            <span class="input-field__currency">R$</span>
+            <input
+              type="number"
+              class="input-field__input"
+              id="entry-value"
+              value="10"
+              min="1"
+              step="1"
+              aria-label="Valor de entrada em reais"
+            >
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Action Button -->
+      <div class="dashboard__action">
+        <a href="analysis.html" class="btn btn--primary animate-glow" id="btn-start-analysis">
+          Iniciar Análise
+        </a>
+      </div>
+    </main>
+
+  </div>
+</body>
+
+  <!-- Shared Window Controls Script -->
+  <script src="js/app.js"></script>
+</html>

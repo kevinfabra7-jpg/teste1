@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(python main.py)",
+      "Read(//c/Users/Drakx/AppData/Local/Temp/claude/c--Users-Drakx-Desktop-projeto/533b1899-5165-4966-b1a4-f3efb9a47675/tasks/**)"
+    ]
+  }
+}

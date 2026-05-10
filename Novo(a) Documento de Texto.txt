@@ -1,0 +1,4 @@
+Drakx
+
+[System.Environment]::SetEnvironmentVariable("Path", $env:Path + ";C:\Users\Drakx
+\AppData\Local\Programs\Python\3.14.5rc1\Scripts", "User")

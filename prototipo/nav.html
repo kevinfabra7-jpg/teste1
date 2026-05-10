@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Claude PRO - Navegação entre todas as páginas clonadas a partir das imagens de referência.">
+  <title>Claude PRO - Navegação das Páginas</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    /* ── Page Layout ── */
+    body {
+      background-color: var(--color-bg-primary);
+      color: var(--color-text-primary);
+      font-family: var(--font-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem 3rem;
+    }
+
+    /* ── Page Header ── */
+    .nav-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .nav-header__logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .nav-header__logo-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 24px;
+    }
+
+    .nav-header__logo-bars .bar {
+      width: 4px;
+      border-radius: 2px;
+      background: var(--color-accent-blue);
+    }
+
+    .nav-header__logo-bars .bar--1 { height: 8px; }
+    .nav-header__logo-bars .bar--2 { height: 16px; }
+    .nav-header__logo-bars .bar--3 { height: 22px; }
+    .nav-header__logo-bars .bar--4 { height: 12px; }
+
+    .nav-header__title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .nav-header__title .highlight {
+      color: var(--color-accent-blue);
+    }
+
+    .nav-header__subtitle {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      margin-top: 0.5rem;
+      font-weight: 400;
+    }
+
+    /* ── Grid ── */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    /* ── Card ── */
+    .nav-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border-card);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: transform var(--transition-base),
+                  box-shadow var(--transition-base),
+                  border-color var(--transition-base);
+      position: relative;
+    }
+
+    .nav-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: var(--shadow-glow-blue);
+      border-color: rgba(37, 99, 235, 0.3);
+    }
+
+    /* ── Card Image ── */
+    .nav-card__img-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--color-bg-secondary);
+    }
+
+    .nav-card__img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      transition: transform var(--transition-slow);
+      padding: 0.5rem;
+    }
+
+    .nav-card:hover .nav-card__img {
+      transform: scale(1.05);
+    }
+
+    /* ── Overlay badge ── */
+    .nav-card__badge {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(37, 99, 235, 0.85);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+    }
+
+    /* ── Card Body ── */
+    .nav-card__body {
+      padding: 1.25rem 1.25rem 1rem;
+    }
+
+    .nav-card__number {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--color-accent-blue);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .nav-card__title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--color-text-primary);
+    }
+
+    .nav-card__desc {
+      font-size: 0.8rem;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    /* ── Card Link ── */
+    .nav-card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-accent-blue);
+      text-decoration: none;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid rgba(37, 99, 235, 0.35);
+      border-radius: var(--radius-full);
+      transition: background var(--transition-fast),
+                  color var(--transition-fast),
+                  box-shadow var(--transition-fast);
+    }
+
+    .nav-card__link:hover {
+      background: var(--color-accent-blue);
+      color: #fff;
+      box-shadow: var(--shadow-button);
+    }
+
+    .nav-card__link-arrow {
+      transition: transform var(--transition-fast);
+    }
+
+    .nav-card__link:hover .nav-card__link-arrow {
+      transform: translateX(3px);
+    }
+
+    /* ── Footer ── */
+    .nav-footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+    }
+
+    .nav-footer a {
+      color: var(--color-accent-blue);
+      text-decoration: none;
+    }
+
+    .nav-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .nav-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-header__title {
+        font-size: 1.35rem;
+      }
+    }
+
+    /* ── Stagger animation ── */
+    .nav-card {
+      opacity: 0;
+      animation: fadeSlideUp 0.5s ease forwards;
+    }
+
+    .nav-card:nth-child(1) { animation-delay: 0.05s; }
+    .nav-card:nth-child(2) { animation-delay: 0.15s; }
+    .nav-card:nth-child(3) { animation-delay: 0.25s; }
+    .nav-card:nth-child(4) { animation-delay: 0.35s; }
+    .nav-card:nth-child(5) { animation-delay: 0.45s; }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════
+       PAGE HEADER
+  ═══════════════════════════════════ -->
+  <header class="nav-header animate-fade-in">
+    <div class="nav-header__logo">
+      <div class="nav-header__logo-bars">
+        <div class="bar bar--1"></div>
+        <div class="bar bar--2"></div>
+        <div class="bar bar--3"></div>
+        <div class="bar bar--4"></div>
+      </div>
+      <span class="nav-header__title">
+        CLAUDE<span class="highlight">PRO</span>
+      </span>
+    </div>
+    <p class="nav-header__subtitle">Navegação de Páginas — Referência × Clone</p>
+  </header>
+
+  <!-- ═══════════════════════════════════
+       IMAGE CARDS GRID
+  ═══════════════════════════════════ -->
+  <section class="nav-grid" id="nav-grid">
+
+    <!-- Card 1: Tela de Boas-Vindas -->
+    <article class="nav-card" id="nav-card-1">
+      <div class="nav-card__img-wrapper">
+        <img
+          class="nav-card__img"
+          src="referencia/primeira-pagina.png"
+          alt="Referência — Tela de Boas-Vindas"
+          loading="lazy"
+        >
+        <span class="nav-card__badge">Imagem 1</span>
+      </div>
+      <div class="nav-card__body">
+        <p class="nav-card__number">Página 01</p>
+        <h2 class="nav-card__title">Tela de Boas-Vindas</h2>
+        <p class="nav-card__desc">Tela inicial com logo, botões CALL/PUT e o botão "Começar".</p>
+        <a href="index.html" class="nav-card__link" id="link-welcome">
+          Abrir Página
+          <span class="nav-card__link-arrow">→</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- Card 2: Dashboard de Configuração -->
+    <article class="nav-card" id="nav-card-2">
+      <div class="nav-card__img-wrapper">
+        <img
+          class="nav-card__img"
+          src="referencia/app-aberto.png"
+          alt="Referência — Dashboard de Configuração"
+          loading="lazy"
+        >
+        <span class="nav-card__badge">Imagem 2</span>
+      </div>
+      <div class="nav-card__body">
+        <p class="nav-card__number">Página 02</p>
+        <h2 class="nav-card__title">Dashboard / Configuração</h2>
+        <p class="nav-card__desc">Modo Automático, IA Calibrada, última vela e valor de entrada.</p>
+        <a href="dashboard.html" class="nav-card__link" id="link-dashboard">
+          Abrir Página
+          <span class="nav-card__link-arrow">→</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- Card 3: Análise em Progresso -->
+    <article class="nav-card" id="nav-card-3">
+      <div class="nav-card__img-wrapper">
+        <img
+          class="nav-card__img"
+          src="referencia/analisando-grafico.png"
+          alt="Referência — Análise em Progresso"
+          loading="lazy"
+        >
+        <span class="nav-card__badge">Imagem 3</span>
+      </div>
+      <div class="nav-card__body">
+        <p class="nav-card__number">Página 03</p>
+        <h2 class="nav-card__title">Análise em Progresso</h2>
+        <p class="nav-card__desc">Tela de análise ao vivo com contadores Win/Loss/Total, barra de progresso e transição automática para resultados.</p>
+        <a href="analysis.html" class="nav-card__link" id="link-analysis">
+          Abrir Página
+          <span class="nav-card__link-arrow">→</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- Card 4: Resultados da Análise -->
+    <article class="nav-card" id="nav-card-4">
+      <div class="nav-card__img-wrapper">
+        <img
+          class="nav-card__img"
+          src="referencia/home.png"
+          alt="Referência — Resultados da Análise"
+          loading="lazy"
+        >
+        <span class="nav-card__badge">Imagem 4</span>
+      </div>
+      <div class="nav-card__body">
+        <p class="nav-card__number">Página 04</p>
+        <h2 class="nav-card__title">Resultados da Análise</h2>
+        <p class="nav-card__desc">Oportunidades encontradas, sinal CALL com resultado WIN e dados da vela.</p>
+        <a href="analysis-results.html" class="nav-card__link" id="link-results">
+          Abrir Página
+          <span class="nav-card__link-arrow">→</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- Card 5: Header Minimizado -->
+    <article class="nav-card" id="nav-card-5">
+      <div class="nav-card__img-wrapper" style="aspect-ratio: 16 / 4;">
+        <img
+          class="nav-card__img"
+          src="referencia/minimizado.png"
+          alt="Referência — Header Minimizado"
+          loading="lazy"
+        >
+        <span class="nav-card__badge">Imagem 5</span>
+      </div>
+      <div class="nav-card__body">
+        <p class="nav-card__number">Página 05</p>
+        <h2 class="nav-card__title">Header Minimizado</h2>
+        <p class="nav-card__desc">Versão compacta da janela mostrando apenas o header com controles.</p>
+        <a href="minimized.html" class="nav-card__link" id="link-minimized">
+          Abrir Página
+          <span class="nav-card__link-arrow">→</span>
+        </a>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ═══════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════ -->
+  <footer class="nav-footer">
+    <p>Claude PRO · 5 imagens de referência → 5 páginas clonadas</p>
+  </footer>
+
+</body>
+
+</html>

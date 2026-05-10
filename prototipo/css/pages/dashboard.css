@@ -1,0 +1,114 @@
+/* ============================================
+   CLAUDE PRO - Dashboard / Config Page Styles
+   ============================================ */
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--space-3xl);
+}
+
+.dashboard__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-top: var(--space-md);
+}
+
+/* ── Setting Card ── */
+.setting-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.setting-card__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.setting-card__icon {
+  font-size: var(--text-xl);
+  color: var(--color-accent-pink);
+  flex-shrink: 0;
+}
+
+.setting-card__icon--check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent-green);
+  font-size: 14px;
+}
+
+.setting-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.setting-card__title {
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.setting-card__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ── Last Candle Section ── */
+.candle-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.candle-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.candle-section__label {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.candle-section__price {
+  font-size: var(--text-4xl);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-text-primary);
+  line-height: 1.1;
+  font-family: var(--font-mono);
+  margin: var(--space-sm) 0;
+}
+
+.candle-section__pair {
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.candle-section__meta {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  letter-spacing: 1px;
+}
+
+/* ── Bottom Action ── */
+.dashboard__action {
+  padding: var(--space-md) var(--space-lg);
+  padding-bottom: var(--space-xl);
+}
