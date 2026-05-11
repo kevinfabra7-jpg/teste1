@@ -32,3 +32,4 @@ pyvenv.cfg
 Lib/
 Scripts/
 pyvenv.cfg
+data/historico_sinteticos.jsonl
