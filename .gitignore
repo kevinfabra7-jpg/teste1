@@ -26,3 +26,9 @@ Thumbs.db
 
 # Logs locais
 *.log
+Lib/
+Scripts/
+pyvenv.cfg
+Lib/
+Scripts/
+pyvenv.cfg
